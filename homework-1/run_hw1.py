@@ -2,7 +2,7 @@
 
 Run from the repo root (C:\\Projects\\ai-gen-media), right after you click Create on the Endpoint:
 
-    uv run --project course python homework-1/run_hw1.py --price-per-hour 0.75
+    uv run --project course python homework-1/run_hw1.py --price-per-hour 0.81 --head-start-s 180
 
 The first time, it asks for the Endpoint URL and token and saves them to homework-1/.env
 (git-ignored). The token is typed hidden and never printed.
@@ -18,11 +18,16 @@ from __future__ import annotations
 
 import argparse
 import csv
+import ssl
 import statistics
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+import certifi
 
 HERE = Path(__file__).resolve().parent
 COURSE_CODE = HERE.parent / "course" / "01-consistent-media-generation-on-serverless-gpus" / "code"
@@ -32,12 +37,51 @@ from common import (  # noqa: E402  (course helpers, imported after the path is 
     asset_record,
     calculate_cost,
     metrics,
+    request,
     setup_endpoint,
-    wait_ready,
     write_json,
 )
 from image import ImageGenerator, image_comparison  # noqa: E402
 from models import SANA  # noqa: E402
+
+
+# Python's default certificate store on this Windows machine holds an expired certificate, which
+# makes every HTTPS call fail verification. Use the certifi bundle (shipped with requests) instead.
+urllib.request.install_opener(
+    urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certifi.where()))
+    )
+)
+
+
+def wait_until_ready(base: str, token: str, deadline_s: float = 900) -> float:
+    """Poll /v1/models until the model list comes back; say why whenever it isn't ready yet."""
+    t0 = time.perf_counter()
+    last = None
+    while True:
+        try:
+            data = request(base, token, "/v1/models", timeout=30)
+            if isinstance(data, dict) and data.get("data"):
+                return time.perf_counter() - t0
+            status = "empty model list"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                raise SystemExit(
+                    f"The Endpoint rejected the token (HTTP {exc.code}). Delete the TOKEN line in "
+                    f"{HERE / '.env'} and run again with the Endpoint's bearer token."
+                ) from exc
+            # 404 unknown_tunnel: URL not routed until the container starts. 502: model still loading.
+            if exc.code not in (404, 429, 502, 503, 504):
+                raise
+            status = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError) as exc:
+            status = str(getattr(exc, "reason", exc))
+        if time.perf_counter() - t0 > deadline_s:
+            raise TimeoutError(f"Not ready after {deadline_s:.0f} s (last: {status}). Check the Endpoint's logs.")
+        if status != last:
+            print(f"  not ready yet: {status}")
+            last = status
+        time.sleep(3)
 
 
 def read_prompts(path: Path) -> list[dict]:
@@ -56,9 +100,7 @@ def run(base: str, token: str, args: argparse.Namespace) -> Path:
     # Fixed part: wait until the model answers. RUNNING in the console is not "ready":
     # the server still downloads and loads ~10 GB of weights first.
     print("Waiting for the model to answer /v1/models (up to 15 min)...")
-    t0 = time.perf_counter()
-    wait_ready(base, token, deadline_s=900)
-    ready_wait_s = time.perf_counter() - t0
+    ready_wait_s = wait_until_ready(base, token)
     print(f"Ready after {ready_wait_s:.1f} s")
 
     # Per-asset part: one request per prompt, same seed and settings for all ten.

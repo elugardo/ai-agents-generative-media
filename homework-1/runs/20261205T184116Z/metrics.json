@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "mode": "endpoint",
+  "startup_s": 180.0,
+  "ready_wait_s": 0.42,
+  "load_s": null,
+  "latency_s": [
+    6.7647,
+    2.9467,
+    2.8846,
+    2.9229,
+    2.8995,
+    2.9843,
+    2.9605,
+    2.8425,
+    2.9144,
+    2.8886
+  ],
+  "billable_s": null,
+  "billing_basis": "unavailable",
+  "config": {
+    "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "seed": 7,
+    "size": "1024x1024",
+    "params": {
+      "width": 512,
+      "height": 512,
+      "num_inference_steps": 20,
+      "guidance_scale": 4.5,
+      "negative_prompt": "",
+      "size": "1024x1024"
+    },
+    "prompts": {
+      "scene-01": "Interior design catalog photo of a sage green velvet three-seat sofa in a bright Scandinavian living room, pale oak floor, white walls, soft morning window light, no people, no text",
+      "scene-02": "Interior design catalog photo of a sage green velvet three-seat sofa in a mid-century modern living room, walnut sideboard, brass floor lamp, warm afternoon light, no people, no text",
+      "scene-03": "Interior design catalog photo of a sage green velvet three-seat sofa in an industrial loft, exposed brick wall, black steel windows, polished concrete floor, no people, no text",
+      "scene-04": "Interior design catalog photo of a sage green velvet three-seat sofa in a coastal living room, white shiplap walls, woven jute rug, sheer linen curtains, bright airy light, no people, no text",
+      "scene-05": "Interior design catalog photo of a sage green velvet three-seat sofa in a modern farmhouse living room, reclaimed wood beams, stone fireplace, neutral palette, no people, no text",
+      "scene-06": "Interior design catalog photo of a sage green velvet three-seat sofa in a Japandi living room, low wooden coffee table, paper lantern, muted earth tones, calm diffuse light, no people, no text",
+      "scene-07": "Interior design catalog photo of a sage green velvet three-seat sofa in a bohemian living room, layered patterned rugs, hanging plants, rattan accents, golden hour light, no people, no text",
+      "scene-08": "Interior design catalog photo of a sage green velvet three-seat sofa in a minimalist white apartment, floor-to-ceiling windows, city skyline at dusk, no people, no text",
+      "scene-09": "Interior design catalog photo of a sage green velvet three-seat sofa in a traditional library room, dark wood paneling, built-in bookshelves, warm lamp light, no people, no text",
+      "scene-10": "Interior design catalog photo of a sage green velvet three-seat sofa in a cozy mountain cabin, log walls, wool throw blanket, snow outside the window, firelight glow, no people, no text"
+    }
+  },
+  "env": {
+    "driver": null,
+    "cuda": null,
+    "torch": null,
+    "diffusers": null,
+    "peak_vram_gb": null,
+    "gpu": "L40S"
+  },
+  "assets": [
+    {
+      "file": "scene-01.png",
+      "bytes": 1305649,
+      "sha256": "5f266585279d8787c234c72d25e9b0845e66b0a2d8bad00c21560152a8788580"
+    },
+    {
+      "file": "scene-02.png",
+      "bytes": 1534680,
+      "sha256": "2ccb0d496bc1c6e9e614c5907261a03819accb2a92dcad2190f44c82477632bd"
+    },
+    {
+      "file": "scene-03.png",
+      "bytes": 1782417,
+      "sha256": "90342c2e308f5ce02c943d81529b03e66340a271ba937b551017474a8c99bdf7"
+    },
+    {
+      "file": "scene-04.png",
+      "bytes": 1816357,
+      "sha256": "8b4b919528f2d17fd067a9d82d05af0738be9c3ed406038adab9e5c852308dce"
+    },
+    {
+      "file": "scene-05.png",
+      "bytes": 1985864,
+      "sha256": "f0715fbb02a805c89af45f7b160ba9c07a3a4762f2bcab8cf007511f5a296bc0"
+    },
+    {
+      "file": "scene-06.png",
+      "bytes": 1557658,
+      "sha256": "9981f9980946578fcbf5099cfdfde6c6836c76f7a462dbe56988c7d70ba33106"
+    },
+    {
+      "file": "scene-07.png",
+      "bytes": 2112829,
+      "sha256": "e032a1f66eb835ad0e6056a315b261d0e7114a4a903cac6f42033c2c2ac7adda"
+    },
+    {
+      "file": "scene-08.png",
+      "bytes": 1335150,
+      "sha256": "2fb481a8b6f4c721760c4ec97d6ec170f8a5506f65c80b7abdd72700ce6d88f1"
+    },
+    {
+      "file": "scene-09.png",
+      "bytes": 1757539,
+      "sha256": "05976f307d7127baaf6878a2ceb28ebff00e85ee51b7af09e64c614694541399"
+    },
+    {
+      "file": "scene-10.png",
+      "bytes": 2048737,
+      "sha256": "bbbd4542cbf7e4f1dddb297c1cccfe16c6e2bca55e314d83679fc0bdc43c8fda"
+    }
+  ],
+  "status": "completed",
+  "median_latency_s": 2.9186,
+  "price_per_hour_usd": 0.81,
+  "api_price_usd_per_asset": null,
+  "cost": {
+    "marginal_compute_usd": 0.0006566962500000001,
+    "fixed_run_usd": 0.04059480136499915,
+    "projected_compute_usd_per_asset": {
+      "1": 0.04125149761499915,
+      "10": 0.004716176386499914,
+      "100": 0.0010626442636499916,
+      "1000": 0.0006972910513649992
+    },
+    "breakeven_assets": null
+  }
+}
