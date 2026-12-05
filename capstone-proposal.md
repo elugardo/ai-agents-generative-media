@@ -1,44 +1,51 @@
-# Capstone Proposal (draft): Room-Scene Factory for Furniture Catalogs
+# Capstone Proposal (draft): Consistent-Character Comic Panels
 
 Draft from the course [proposal template](course/projects/proposal-template.md). Lines marked **TODO** need a number from my own runs.
 
 ## 1. Problem and User
 
-- **User:** e-commerce and merchandising teams at furniture and home-goods retailers with hundreds to thousands of SKUs.
-- **Asset set per record:** from one white-background product photo plus catalog attributes, (1) a lifestyle room-scene image with the real product in it and (2) a 5-second motion clip of that scene for the product page. Room scenes are what sell furniture, and photographing every SKU in a styled room does not scale.
+- **User:** someone who wants a short comic starring one specific character and has a single reference portrait of that character.
+- **Asset set per record:** (1) a comic-style character sheet, (2) a cover, (3) two story panels with the same character, and (4) for a sample, a 5-second animated cover.
+- **Why it matters:** a comic only reads as one story if the character looks the same in every panel. Image models drift, so the pipeline has to detect and reject panels where the character has changed.
 
 ## 2. Input Records (CSV)
 
-- **Dataset:** `data/skus_100.csv`, built from the open Amazon Berkeley Objects dataset (furniture and home categories). No private or client data.
-- **Schema:** `id`, `title`, `category`, `material`, `color`, `image_url`, `room_style`.
-- **Batch size:** 100 records for images; a fixed 10-record sample (`seed=42`) goes on to video.
+- **Dataset:** `data/heroes_100.csv`, fully synthetic. 100 invented adult characters; each reference portrait is generated once with Sana and stored with the dataset. No real people.
+- **Schema:** `id`, `hero_name`, `reference_image`, `genre`, `story_facts`, `art_style`.
+- **Batch size:** 100 records for images (4 images each); a fixed 10-record sample (`seed=42`) goes on to video.
 
 ## 3. GPU Media Models
 
 | Role | Model ID | Modality | Target GPU | Licence |
 |---|---|---|---|---|
-| Scene | `Qwen/Qwen-Image-Edit-2511` | Image editing: product photo in, room scene out | H100 | [Apache-2.0](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) |
-| Clip | `Wan-AI/Wan2.2-I2V-A14B-Diffusers` | Image-to-video, 832x480, 81 frames | H100 | [Apache-2.0](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) |
-| Optional | `hexgrad/Kokoro-82M` | Text-to-speech feature callout | L40S | [Apache-2.0](https://huggingface.co/hexgrad/Kokoro-82M) |
+| Character sheet, cover, panels | `Qwen/Qwen-Image-Edit-2511` | Image editing with reference images (`QwenImageEditPlusPipeline`, 40 steps) | H100 | [Apache-2.0](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) |
+| Animated cover | `Wan-AI/Wan2.2-I2V-A14B-Diffusers` | Image-to-video, 832x480, 81 frames | H100 | [Apache-2.0](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) |
+| Data prep only | `Efficient-Large-Model/Sana_1600M_1024px_diffusers` | Text-to-image, synthetic reference portraits | L40S | [Apache-2.0](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_diffusers/blob/main/LICENSE) |
 
-Revisions get pinned once the first runs work. **TODO**
+Revisions and GPU presets get pinned once the first runs work. **TODO**
 
 ## 4. Pipeline and Quality Checks
 
-- **Flow:** SKU record -> planner (LLM on Token Factory) writes the scene prompt and motion prompt -> scene image (Qwen-Image-Edit) -> judge -> clip (Wan2.2) -> object storage.
-- **Async step:** the clip. It runs as a GPU Job with a job ID and per-record state, so a killed run resumes without redoing finished records.
-- **Acceptance criteria the judge enforces:**
-  1. The product in the scene matches the source photo: same shape, colour and proportions, nothing added or removed.
-  2. The scene has no readable text, watermarks or people, and the product is fully in frame.
-- Failed scenes retry up to 2 times, then are flagged for a human.
+- **Flow:** record -> planner (LLM on Token Factory) writes a three-beat script: cover line, two panel descriptions, captions, balloon text and a motion prompt -> character sheet from the reference portrait (Qwen-Image-Edit) -> judge -> cover and panels, each edited from the character sheet (Qwen-Image-Edit) -> judge -> lettering -> animated cover (Wan2.2) -> object storage.
+- **Lettering is code, not a model.** Panels are generated with no text; captions and speech balloons are drawn on top with Pillow.
+- **Async step:** the animated cover. It runs as a GPU Job with a job ID and per-record state. The panel batch also runs as a Job with per-image state, so a killed run resumes without redoing finished images.
+- **Acceptance criteria the judge enforces** (a vision LLM compares each image with the character sheet):
+  1. The character is the same as on the character sheet: same face shape, skin tone, hair and distinguishing features, and appears exactly once.
+  2. The image has no readable text, watermark or logo, and no extra or malformed limbs on the character.
+- Failed images retry up to 2 times, then are flagged for a human.
 
 ## 5. Initial Budget Estimate
 
 Lesson 05 model: cost per asset = F/N + c. Regular H100 price $4.50/h ($0.00125/s), [Compute pricing](https://docs.nebius.com/compute/resources/pricing), as read by the course on 2026-11-15.
 
-- **Clip (measured by the course, H100, 2026-11-14):** load 1,046 s, 76.7 s per clip.
+- **Reference portraits (measured in my Homework 1, L40S preemptible at $0.81/h, 2026-12-05):** F = $0.0406 per run, c = $0.000657 per image.
+  - 100 portraits + 20% retries, one run: $0.0406 + 120 x $0.000657 = **$0.12**
+- **Animated cover (measured by the course, H100, 2026-11-14):** load 1,046 s, 76.7 s per clip.
   - c = $0.00125 x 76.7 = **$0.096 per clip**
   - F = $0.00125 x (157.7 + 1,046) = **$1.50 per run**
   - 10 clips + 20% retries, one run: $1.50 + 12 x $0.096 = **$2.65**
-- **Scene image:** Qwen-Image-Edit time per image and load time on H100. **TODO: measure**
-- **Total:** **TODO** once the scene step is measured. Spot pricing should cut this substantially (H100 spot in eu-north1 was $0.90/h on 2026-12-05).
+- **Character sheet, cover and panels:** not measured yet. **TODO: measure load time and seconds per image on 10 records.**
+  - Placeholder until then, my assumption: 40 s per image and a load time like Wan's.
+  - c = $0.00125 x 40 = $0.05 per image; F = $1.50 per run
+  - 400 images + 20% retries, one run: $1.50 + 480 x $0.05 = **about $25.50**
+- **Total:** **about $28** at the regular H100 price, almost all of it the placeholder above. H100 spot in eu-north1 was $0.90/h on 2026-12-05, which would bring the total to roughly $6.
