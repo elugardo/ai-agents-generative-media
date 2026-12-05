@@ -121,12 +121,14 @@ def run(base: str, token: str, args: argparse.Namespace) -> Path:
         api_price=args.api_price,
     )
 
+    # Record the size that was requested, not the course default (512x512) held in SANA.
+    width, height = (int(side) for side in args.size.lower().split("x", 1))
     m = metrics(
         {
             "model": generator.model,
             "seed": args.seed,
             "size": args.size,
-            "params": SANA.params | {"size": args.size},
+            "params": SANA.with_overrides(width=width, height=height).params,
             "prompts": {r["id"]: r["prompt"] for r in prompts},
         },
         mode="endpoint",
