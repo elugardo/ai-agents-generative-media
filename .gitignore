@@ -1,0 +1,14 @@
+# Course materials: cloned separately, not part of this repo
+course/
+
+# Secrets: Endpoint URLs and tokens
+.env
+**/.env
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Local scratch
+_test/
