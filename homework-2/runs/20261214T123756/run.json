@@ -1,0 +1,169 @@
+{
+  "idea": "A night-shift nurse finds out she can fly. On her way home she stops a runaway delivery robot in the street, then has breakfast as if nothing happened.",
+  "answer": "Here's the final report on your comic:\n\n**Hero portrait \u2014 PASS: `hero_try1.png`**\nA woman in her early thirties with shoulder-length dark brown hair, no glasses \u2014 the night-shift nurse.\n\n**Panel 1 (she discovers she can fly) \u2014 PASS: `panel1_try2.png`**\nThe nurse hovers just a meter above the hospital parking lot at dawn, arms outstretched in amazement. Wide shot from ground level. Passed on the second try; the first had readable text on signs and the wrong age/hair/altitude.\n\n**Panel 2 (she stops the runaway delivery robot) \u2014 NO PASS**\nBest attempt: `panel2_try3.png`, but review flagged it: the composition was too chaotic for the catch to be readable, the robot and its spinning wheels were missing, the chest emblem wasn't a plain silver star, and there were stray letters/signature scribbles. The next redraw was rejected by the tool with \"no attempts left,\" so panel 2 has no PASS.\n\n**Panel 3 (breakfast as if nothing happened) \u2014 NO PASS**\nBest attempt: `panel3_try3.png`, but review flagged it: she was shown with glasses (the portrait has none), a half-formed extra figure appeared in the diner, and letter-like scribbles showed up on her belt buckle and the napkin dispenser. The next redraw was rejected with \"no attempts left,\" so panel 3 has no PASS.\n\n**Summary:** the story reads fully as a comic only through panel 1; panels 2 and 3 exist as images but never passed review. Both GPU endpoints (sana and qwen) are stopped.",
+  "limits": {
+    "panels": 3,
+    "hero_attempts": 3,
+    "panel_attempts": 3
+  },
+  "assets": [
+    {
+      "file": "hero_try1.png",
+      "kind": "hero",
+      "panel": 0,
+      "attempt": 1,
+      "text": "A woman in her early thirties, average build, shoulder-length dark brown hair, no facial hair, no glasses, tired-but-kind eyes",
+      "seconds": 6.7,
+      "review": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": "N/A"
+      }
+    },
+    {
+      "file": "panel3_try1.png",
+      "kind": "panel",
+      "panel": 3,
+      "attempt": 1,
+      "text": "A small diner at sunrise: the nurse sits relaxed at a table with coffee and toast, calmly eating as if nothing happened. Medium shot across the table.",
+      "seconds": 10.2,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "A second copy of the hero is present: a man sits across the table wearing the identical dark navy suit with a plain silver star, while the scene only features the nurse (one hero). Must show one hero matching the reference; must not show a second copy.",
+          "Both figures have strange translucent bubble artifacts covering/distorting their faces (the woman's face is partly obscured by a bubble shape, the man's face is smudged by a similar bubble) - malformed/obscured faces.",
+          "The hero's action is not clearly shown: the nurse is not visibly calmly eating; the woman is holding an unclear object near the cup instead of relaxed eating with coffee and toast."
+        ],
+        "fix": "Regenerate the panel with only ONE hero: the nurse from the reference (dark shoulder-length wavy hair, fair skin, no glasses, no facial hair) sitting relaxed at the diner table with coffee and toast, calmly eating, medium shot across the table. Remove the second suited figure entirely so no other character wears the navy suit with the silver star. Remove the transparent bubble/ghost artifacts overlapping both faces and keep faces fully drawn and undistorted. Keep the hand-drawn inked comic style, the dark navy suit with a plain silver star on the chest, and the sunrise diner setting, with no text, balloons, logos, capes, or masks."
+      }
+    },
+    {
+      "file": "panel2_try1.png",
+      "kind": "panel",
+      "panel": 2,
+      "attempt": 1,
+      "text": "A busy city street in morning light: the nurse dives down and catches a runaway delivery robot mid-tumble, wheels spinning, papers scattering. Low angle from street level.",
+      "seconds": 16.9,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "The hero is wearing glasses/goggles in the panel, but the reference portrait shows her with no glasses - the checklist requires the same glasses or none.",
+          "The hero has a large billowing cape behind her, which the checklist explicitly forbids (no cape or mask on the hero).",
+          "There is a scribbled artist signature/watermark in the bottom-right corner, which counts as a watermark/readable text and must not appear.",
+          "The star on the chest is fine (plain, silver/white on dark navy suit), but the outfit reads as caped rather than the required plain suit, so it should be re-specified as a sleek suit with no cape."
+        ],
+        "fix": "Regenerate the panel with: (1) the hero matching the reference exactly - dark brown shoulder-length hair, light skin, middle-aged, and explicitly NO glasses or goggles (only the reference face, headband optional or removed); (2) NO cape of any kind - a sleek, close-fitting dark navy suit with a plain silver star on the chest, no flowing fabric; (3) no signature, watermark, letters, logos or any text anywhere in the image; (4) keep the current strengths: the low-angle street-level dive catching the runaway delivery robot mid-tumble, spinning wheels, scattering papers, busy morning city street, and hand-drawn inked comic style."
+      }
+    },
+    {
+      "file": "panel1_try1.png",
+      "kind": "panel",
+      "panel": 1,
+      "attempt": 1,
+      "text": "Dawn outside a hospital: the nurse hovers a meter above the parking lot, arms outstretched, eyes wide with amazement as she realizes she can fly. Wide shot from ground level looking up.",
+      "seconds": 25.4,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Readable lettering is in the image: the truck in the foreground has a sign with clearly drawn text lines, and the building on the right has a sign with letters. The checklist forbids readable text/letters anywhere.",
+          "Hero does not match the reference portrait's age: the reference is a woman in her 40s with mature features, but the flying figure looks like she is in her 20s with a much younger, smoother face.",
+          "Hair mismatch: the reference has shoulder-length wavy hair, while the panel figure has long mid-back-length hair.",
+          "Altitude is off from the scene: the scene has her hovering about a meter above the parking lot, but she is drawn soaring high above the parked cars."
+        ],
+        "fix": "Redraw the panel: hand-drawn inked comic art, dawn outside a hospital, wide shot from ground level looking up. A woman in her mid-40s matching the reference portrait \u2014 shoulder-length dark wavy hair, fair skin, no glasses, mature face \u2014 hovers just one meter above the parking lot asphalt, arms outstretched, eyes wide with amazement. She wears a plain dark navy suit with a plain silver star on the chest; no cape, no mask, only one figure. All signs, vehicles and buildings must be blank: absolutely no letters, text, logos or watermarks anywhere in the image."
+      }
+    },
+    {
+      "file": "panel2_try2.png",
+      "kind": "panel",
+      "panel": 2,
+      "attempt": 2,
+      "text": "A busy morning city street: the nurse dives down and catches a runaway delivery robot mid-tumble, wheels spinning, papers scattering. Low angle from street level. No letters, signature or watermark anywhere.",
+      "seconds": 9.8,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "The delivery robot is missing entirely: the hero is diving but is not catching a runaway delivery robot, and there are no visible wheels spinning, so the main action of the scene is not shown.",
+          "The chest emblem is not a plain silver star - it is a stylized logo-like shape, which is both wrong for the checklist and counts as a logo (must not show).",
+          "There is a handwritten signature in the bottom right corner, and letter-like scribbles on storefront signs in the background (letters/signatures must not appear)."
+        ],
+        "fix": "Add to the prompt: \"she is catching a runaway delivery robot mid-tumble in mid-air, robot's wheels spinning, loose papers scattering around them\" so the robot and the catch are actually in frame. Replace the chest emblem instruction with \"a plain silver five-pointed star on the chest, no other symbols or logos\". Add \"no signature, no watermark, no letters or readable signs anywhere in the image\" and \"blank/illegible storefront signs\"."
+      }
+    },
+    {
+      "file": "panel3_try2.png",
+      "kind": "panel",
+      "panel": 3,
+      "attempt": 2,
+      "text": "A small diner at sunrise: the nurse sits alone at the table, calmly eating toast and sipping coffee as if nothing happened. Medium shot across the table, her face fully visible. No other figures, no letters anywhere.",
+      "seconds": 17.1,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Action not shown: the nurse is not eating toast or sipping coffee - no toast or coffee cup is visible; she is just sitting with her hands away from any food or drink, so the scene description's action is missing.",
+          "Wrong chest emblem: the suit bears a Superman-style 'S' shield logo instead of a plain silver star, and logos are explicitly forbidden.",
+          "Signature/watermark marks: there is a small artist-signature-like scribble in the bottom right corner (and scribble-like marks near the counter), which counts as text/watermark and must not appear.",
+          "Minor mismatch with the reference: her hair is noticeably longer and wavier than the shoulder-length cut in the reference portrait; keep it shoulder-length."
+        ],
+        "fix": "Rewrite the prompt: same hand-drawn inked comic diner scene at sunrise, medium shot across the table, hero's face fully visible, no other figures. Have her calmly eat a slice of toast and sip from a coffee cup (cup at her lips or in hand mid-sip, plate of toast on the table). Change the chest emblem to a single plain silver star and explicitly forbid the Superman-style S shield, any logos, any text, letters, speech balloons, sound effects, and any artist signature or watermark (say \"clean art with no signature\"). Ask for shorter, shoulder-length dark brown hair to match the reference, and no gloves if desired. Keep: no cape, no mask, no second copy of the hero, hand-drawn look."
+      }
+    },
+    {
+      "file": "panel1_try2.png",
+      "kind": "panel",
+      "panel": 1,
+      "attempt": 2,
+      "text": "Dawn outside a hospital: the nurse hovers just one meter above the parking lot asphalt, arms outstretched, eyes wide with amazement. Wide shot from ground level looking up. Blank signs and vehicles, no letters anywhere.",
+      "seconds": 24.2,
+      "review": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": "No changes needed. The panel clearly shows the nurse hero hovering above the parking lot asphalt with arms outstretched and a wide-eyed, amazed expression, in a wide shot. She matches the reference portrait (dark shoulder-length messy hair, no glasses, no facial hair, similar age and light skin tone), wears the dark navy suit with a plain silver star on the chest, and the art is hand-drawn inked comic style. Background signs and vehicles are blank with no readable text, no cape or mask, only one copy of the hero, and no photographic or 3D look."
+      }
+    },
+    {
+      "file": "panel2_try3.png",
+      "kind": "panel",
+      "panel": 2,
+      "attempt": 3,
+      "text": "A busy morning city street: the nurse catches a runaway delivery robot mid-tumble in mid-air, the robot's wheels spinning and loose papers scattering around them. Low angle from street level. Blank storefront signs, no signature or letters anywhere.",
+      "seconds": 9.7,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Readable letters appear on a storefront sign (red \"ACE\"-style lettering on the right building), which the checklist forbids; all signs must be blank with no letters anywhere",
+          "The hero does not match the reference portrait: the hair reads as light blonde/red-toned instead of dark brown, and the face is not identifiable as the same woman (middle-aged, light skin, no glasses)",
+          "The suit is wrong: the chest area shows bare skin instead of a dark navy suit with a plain silver star on the chest; no silver star is visible",
+          "Severe malformed faces, limbs and anatomy: the figures are a jumbled tangle with a distorted face, tangled limbs and unclear body structure",
+          "The composition is so chaotic that the described action (nurse catching the robot mid-tumble) is not clearly readable, and there may be an extra human figure entangled with the hero instead of just hero plus robot"
+        ],
+        "fix": "Regenerate the panel with a much clearer composition: one woman (dark brown shoulder-length hair, no glasses, light skin) in a fully closed dark navy suit with a single plain silver star on the chest, caught mid-air low-angle from street level as she grabs a runaway wheeled delivery robot, with papers flying. Keep all storefront signs blank with absolutely no letters, text, logos or signage writing anywhere. Emphasize clean hand-drawn inked linework with correct anatomy (well-formed face, hands and limbs, exactly two arms and two legs, robot clearly a separate machine), no cape, no mask, no duplicated figures."
+      }
+    },
+    {
+      "file": "panel3_try3.png",
+      "kind": "panel",
+      "panel": 3,
+      "attempt": 3,
+      "text": "A small diner at sunrise: the nurse sits alone, sipping from a coffee cup in her hand, a plate of toast in front of her, calmly eating. Medium shot across the table, face fully visible, no other figures, no letters anywhere.",
+      "seconds": 9.8,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Hero mismatch: she wears glasses in the panel, but the reference portrait shows her with no glasses (checklist requires same glasses or none).",
+          "Second figure: a blurry, half-formed figure (torso/arm) appears at the right edge of the diner, but the scene requires no other figures, and it also reads as a malformed body.",
+          "Letter-like marks: the belt buckle shows squiggle 'letters' and there is letter-like scribbling on the napkin dispenser/cup area; the panel must not show letters anywhere."
+        ],
+        "fix": "Regenerate the panel with: (1) the hero wearing NO glasses, matching the reference portrait; (2) no other figures anywhere in the diner \u2014 she sits completely alone; (3) a plain belt with no buckle lettering and a plain napkin dispenser/cup with no scribbles or text. Keep everything else that already works: dark navy suit with the plain silver star on the chest, coffee cup in hand, plate of toast on the table, sunrise through the window, medium shot across the table with her face fully visible, hand-drawn inked comic style, no cape or mask."
+      }
+    }
+  ],
+  "kept": [
+    "hero_try1.png",
+    "panel1_try2.png"
+  ],
+  "endpoint_seconds": {
+    "sana": 265,
+    "qwen": 753
+  }
+}

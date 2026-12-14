@@ -1,0 +1,191 @@
+{
+  "idea": "A night-shift nurse finds out she can fly. On her way home she stops a runaway delivery robot in the street, then has breakfast as if nothing happened.",
+  "answer": "Here's the final report on your comic:\n\n**Hero portrait \u2014 PASS \u2705**\n- `hero_try1.png` \u2014 the nurse (early thirties, average build, shoulder-length dark brown hair, no glasses) passed review on the first attempt. Both image endpoints are now stopped.\n\n**Panel 1 \u2014 discovering she can fly \u2014 no PASS \u274c** (3 attempts: `panel1_try1.png`, `panel1_try2.png`, `panel1_try3.png`)\nThe judge rejected every version of the night hover scene. The recurring problems: the model kept adding a flowing cape/cloak (or a scarf-like dark mass trailing behind her), which the checklist forbids. The last attempt also failed to render the proper suit \u2014 it gave her a loose jacket with a belt and light gray trousers instead of the sleek dark navy suit, and one arm got swallowed by that trailing fabric, making the balancing pose unreadable.\n\n**Panel 2 \u2014 stopping the runaway delivery robot \u2014 no PASS \u274c** (3 attempts: `panel2_try1.png`, `panel2_try2.png`, `panel2_try3.png`)\nThis one had the most trouble. Across attempts the model produced a large humanoid/mech robot instead of a small wheeled delivery robot, showed her gripping the robot with only one hand instead of both, added a cape, gave her the wrong chest glyph (a \"U\" instead of a plain silver star), made her hair lighter and her face younger/more masculine than the reference portrait, left out the crosswalk markings and tumbling boxes, and kept inserting extra background figures and stray limbs.\n\n**Panel 3 \u2014 breakfast as if nothing happened \u2014 no PASS \u274c** (3 attempts: `panel3_try1.png`, `panel3_try2.png`, `panel3_try3.png`)\nThe judge kept finding: a ghostly blue duplicate of the hero seated across the table, malformed melting limbs and stray ink scribbles/watermark-like marks, full-body framing when a waist-up medium shot was required, and finally a shapeless glove-like hand with no fingers.\n\n**Summary:** the hero portrait passed, but none of the three panels earned a PASS, so the comic has no complete panel set. The common thread was the model repeatedly drawing a cape, extra figures/duplicates, and anatomy/text artifacts \u2014 each panel is one persistent fix away, so a rerun of the panels is worth trying if you'd like another go at it.",
+  "limits": {
+    "panels": 3,
+    "hero_attempts": 3,
+    "panel_attempts": 3
+  },
+  "assets": [
+    {
+      "file": "hero_try1.png",
+      "kind": "hero",
+      "panel": 0,
+      "attempt": 1,
+      "text": "A woman in her early thirties, average build, shoulder-length dark brown hair, no glasses, no facial hair",
+      "seconds": 9.0,
+      "review": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": "No changes needed. The portrait satisfies the checklist: a single adult woman facing the camera with her whole face visible in a head-and-shoulders framing, shoulder-length dark brown hair, no glasses, no facial hair, and an appearance consistent with her early thirties. There is no second person, no readable text/logos/watermarks, and the face is not distorted."
+      }
+    },
+    {
+      "file": "panel3_try1.png",
+      "kind": "panel",
+      "panel": 3,
+      "attempt": 1,
+      "text": "The hero sits at a small kitchen table at dawn having breakfast, calm and casual, a cup of coffee and toast in front of her, morning light through the window, medium shot from across the table",
+      "seconds": 14.4,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "A second copy of the hero appears: a ghostly blue duplicate wearing the same dark suit is seated across the table from her - the checklist forbids a second copy of the hero",
+          "That duplicate figure is severely malformed, with a melted, distorted face and mangled limbs/hands",
+          "There is an incoherent, malformed blue mass/shape spilling across the foreground floor in front of the table",
+          "Faint scribbles resembling an artist signature/watermark appear in the bottom-right corner, which risks showing text or a watermark",
+          "The framing is a wide, full-room shot showing both figures head to toe, not the medium shot from across the table described in the scene"
+        ],
+        "fix": "Regenerate the panel with only ONE hero in the scene: she sits alone at the small kitchen table with her coffee and toast, calm and casual, in morning window light. Frame it as a medium shot from across the table (waist/chest up) instead of a wide kitchen view. Explicitly exclude any second figure, duplicate, ghost, or extra person, and exclude stray malformed shapes or blobs anywhere in the frame. Keep the dark navy suit with the plain silver chest star and the hand-drawn inked comic style, and add \"no text, no signature, no watermark\"."
+      }
+    },
+    {
+      "file": "panel2_try1.png",
+      "kind": "panel",
+      "panel": 2,
+      "attempt": 1,
+      "text": "The hero dives down into the street and grabs a runaway delivery robot, catching and stopping it in the middle of a crosswalk as boxes tumble off it, dynamic side view with motion streaks, wide shot",
+      "seconds": 21.2,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "The hero is drawn with a large flowing cape behind her \u2014 the checklist forbids a cape on the hero.",
+          "The action isn't clear: she is diving amid tumbling boxes but is not visibly gripping the runaway delivery robot, so 'catching and stopping it' isn't shown; there are also two robot-like machines (the armored humanoid figure on the right and the toppled wheeled robot with a wheel and box in the foreground), which muddles who/what she is grabbing.",
+          "No clear crosswalk markings are visible on the street, so the stop 'in the middle of a crosswalk' isn't established; add white zebra-stripe markings under them.",
+          "A light-blue band across her forehead/head reads as mask-like headgear; the hero should have a bare head matching the reference (no mask or headband)."
+        ],
+        "fix": "Rewrite the prompt: \"Hand-drawn inked comic panel, wide side view with motion streaks: the hero \u2014 same woman as the reference (dark brown shoulder-length hair, bare head, no glasses, light skin, ~40s) \u2014 in a dark navy suit with a plain silver star on the chest and NO cape, NO mask or headband, dives down and visibly grips a single runaway wheeled delivery robot with both hands, catching and stopping it in the middle of a crosswalk, with white zebra-stripe crosswalk markings clearly visible on the street beneath them, cardboard boxes tumbling off the robot. No text, letters, speech balloons, sound-effect words, logos or watermarks; no second hero or armored figure; correct hands and limbs; no photographic or 3D-rendered look.\""
+      }
+    },
+    {
+      "file": "panel1_try1.png",
+      "kind": "panel",
+      "panel": 1,
+      "attempt": 1,
+      "text": "The hero hovers a few feet above a quiet city street at night, arms slightly out for balance, having just lifted off the sidewalk as she realizes she can fly; low camera angle looking up at her against glowing streetlights, wide shot",
+      "seconds": 26.5,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Hero mismatch: she wears dark-rimmed glasses in the panel, but the reference portrait shows her with no glasses (checklist requires same glasses or none).",
+          "Must-not-show violation: there are handwritten letters/signature-like scribbles ('QD') in the bottom-right corner, which read as a watermark/lettering."
+        ],
+        "fix": "Regenerate the panel with: (1) the hero wearing NO glasses, matching her reference portrait \u2014 otherwise keep the same face, dark shoulder-length wavy hair and skin tone; (2) no signature, initials, scribbles or any letters/watermark in the corners or anywhere in the image; keep the rest as is \u2014 dark navy suit with plain silver star, no cape/mask, single hero, clean hands and face, hand-drawn inked comic style, hovering low-angle wide shot over the lit night street."
+      }
+    },
+    {
+      "file": "panel3_try2.png",
+      "kind": "panel",
+      "panel": 3,
+      "attempt": 2,
+      "text": "The hero sits alone at a small kitchen table at dawn having breakfast, calm and casual, a cup of coffee and toast in front of her, morning light through the window; medium shot from across the table, waist-up framing; only one person in the scene, no duplicates or extra figures, no stray shapes or blobs; no text, signatures or watermarks",
+      "seconds": 14.3,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Framing is wrong: the scene calls for a medium shot from across the table with waist-up framing, but the panel is a full-length shot showing the hero head to boots, including her legs and boots.",
+          "Stray shapes/scribbles: there is a loose black curl/squiggle under the table by the chair leg near her boot, and a small stray scribble in the top-right corner \u2014 the scene forbids stray shapes or blobs.",
+          "Hand quality is doubtful: the gloved hand reaching for the coffee cup reads as a shapeless mitt with no distinct fingers, and the other hand gripping the chair arm looks claw-like with an odd hook curve \u2014 risking the 'malformed hands' violation."
+        ],
+        "fix": "Regenerate as a medium shot from across the table with waist-up framing (head to waist only \u2014 do not render legs or boots). Keep the same hero (dark shoulder-length wavy hair, no glasses, navy suit with plain silver chest star) and the kitchen-at-dawn setup with coffee and toast. Add: clean, unbroken ink linework with no scribbles, stray curls or floating marks anywhere in the frame; and clearly drawn, well-proportioned hands with distinct fingers \u2014 one hand resting naturally on the table or holding the coffee cup."
+      }
+    },
+    {
+      "file": "panel2_try2.png",
+      "kind": "panel",
+      "panel": 2,
+      "attempt": 2,
+      "text": "The hero dives down and visibly grips a single runaway wheeled delivery robot with both hands, catching and stopping it in the middle of a crosswalk, white zebra-stripe crosswalk markings clearly visible on the street beneath them, cardboard boxes tumbling off the robot; dynamic side view with motion streaks, wide shot; only one hero and one robot, no other figures; no text, letters, sound-effect words or watermarks",
+      "seconds": 21.0,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Wrong grip: the hero holds the robot with ONE hand while the other arm is flung back; the scene requires the hero to visibly grip the robot with BOTH hands.",
+          "Wrong robot: it is a large gray humanoid/mech robot with a fist and a visor head, not a small wheeled delivery robot; no wheels or delivery-box body are visible.",
+          "Hero does not match the reference portrait: the hair is much longer than the reference's shoulder-length cut and streams dramatically; the face also reads more masculine than the female reference.",
+          "Anatomy problems: the forward leg ends in a bare foot with splayed toes (malformed, and inconsistent with the booted other leg), and beneath/behind the hero there is a dark-blue mass with a red smear plus a separate blue-gray leg with a black boot that reads as an extra limb or an extra fallen figure.",
+          "The scene calls for a clean one-hero-one-robot composition; the ambiguous extra leg/dark figure under the hero risks being read as a second figure."
+        ],
+        "fix": "Rewrite the prompt to: \"Hand-drawn inked comic panel, wide dynamic side view with motion streaks. A woman matching the reference portrait (shoulder-length wavy dark brown hair, fair skin, ~40s, no glasses, no facial hair) wears a dark navy suit with a plain silver star on the chest. She dives down and grips ONE small wheeled sidewalk delivery robot (cooler-sized robot body on small wheels, no humanoid arms) with BOTH hands, catching and stopping it in the middle of a crosswalk; white zebra-stripe crosswalk markings clearly visible on the asphalt beneath them; cardboard boxes tumbling off the robot. Exactly one hero and one robot, no other figures. Correct anatomy: two gloved hands, two legs in matching navy boots (no bare feet), no extra limbs or fallen figures. No text, letters, speech balloons, sound-effect words, logos or watermarks; no cape, no mask; not photographic or 3D-rendered.\""
+      }
+    },
+    {
+      "file": "panel1_try2.png",
+      "kind": "panel",
+      "panel": 1,
+      "attempt": 2,
+      "text": "The hero hovers a few feet above a quiet city street at night, arms slightly out for balance, having just lifted off the sidewalk as she realizes she can fly; low camera angle looking up at her against glowing streetlights, wide shot; no text, letters, signatures or watermarks anywhere in the image",
+      "seconds": 27.3,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "The hero is wearing a large flowing cape, which the checklist explicitly forbids (\"must not show: a cape or a mask on the hero\").",
+          "Minor: her arms are bent down at her sides with clenched fists rather than slightly out for balance, which weakens the 'just lifted off, balancing' action described in the scene."
+        ],
+        "fix": "Remove the cape entirely from the design \u2014 describe the costume as a sleek, form-fitting dark navy suit with a plain silver star on the chest and explicitly state \"no cape, no mask, no cloak\". Also adjust the pose wording so the arms are slightly extended outward for balance (open, relaxed hands, not clenched fists), keeping the low-angle wide shot of her hovering a few feet above the nighttime street with glowing streetlights."
+      }
+    },
+    {
+      "file": "panel2_try3.png",
+      "kind": "panel",
+      "panel": 2,
+      "attempt": 3,
+      "text": "Hand-drawn inked comic panel, wide dynamic side view with motion streaks: the hero, matching her reference portrait exactly (same female face, same shoulder-length dark brown hair), dives down and grips one small wheeled sidewalk delivery robot (cooler-sized robot body on small wheels, no humanoid arms, no visor head) with BOTH hands, catching and stopping it in the middle of a crosswalk; white zebra-stripe crosswalk markings clearly visible on the asphalt beneath them; cardboard boxes tumbling off the robot; exactly one hero and one robot, no other figures, no extra limbs or fallen figures; dark navy suit with a plain silver star on the chest, no cape, no mask, matching navy boots on both feet; no text, letters, speech balloons, sound-effect words, logos or watermarks",
+      "seconds": 13.8,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Chest emblem is a large U-shaped glyph, not a plain silver star (and it reads as a letter, which is also forbidden).",
+          "Hair is noticeably lighter (light/chestnut brown) than the reference portrait's dark brown, and the face reads younger than the reference.",
+          "A flowing cape-like garment billows behind the hero \u2014 capes are not allowed.",
+          "The robot is held with only one gloved hand; the other arm is extended away, so 'grips with BOTH hands' is not shown.",
+          "No cardboard boxes tumbling off the robot \u2014 the loose items beside it look like a canister/bag, not boxes.",
+          "The robot's small wheels are not visible, so the 'small wheeled' delivery robot is not clearly depicted.",
+          "Extra figures in the background (a silhouette on the right edge and faint pedestrians on the left), but the scene requires exactly one hero and one robot with no other figures.",
+          "The lower body/leggings read as lighter blue-gray rather than the dark navy suit described."
+        ],
+        "fix": "Regenerate the panel: replace the chest glyph with a plain silver five-pointed star; darken the hair to the reference's dark brown and keep her mature face; remove the cape/flowing coat so the suit is a fitted dark navy suit with navy pants; pose the hero diving downward with BOTH gloved hands gripping the cooler-sized delivery robot, its small wheels clearly visible; show cardboard boxes tumbling off the robot; erase all background people so only the hero and robot appear in the scene; keep the inked comic style, motion streaks, and zebra-stripe crosswalk, with no text, letters, logos or watermarks."
+      }
+    },
+    {
+      "file": "panel1_try3.png",
+      "kind": "panel",
+      "panel": 1,
+      "attempt": 3,
+      "text": "Hand-drawn inked comic panel, low-angle wide shot: the hero hovers a few feet above a quiet city street at night, arms slightly extended outward for balance with open relaxed hands, having just lifted off the sidewalk as she realizes she can fly, glowing streetlights behind her; sleek form-fitting dark navy suit with a plain silver star on the chest, explicitly no cape, no mask, no cloak; no text, letters, signatures or watermarks anywhere in the image",
+      "seconds": 19.4,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Outfit mismatch: she is not wearing the required sleek form-fitting dark navy suit \u2014 she wears a loose dark jacket with a belt and clearly light gray/tan trousers, so the suit is not dark navy and not form-fitting.",
+          "Cape/cloak present: a dark, flowing, amorphous cape- or cloak-like mass trails behind her right side and around her shoulders (it even reads partly as a scarf), which the scene and checklist explicitly forbid.",
+          "Limb problem: her right arm/hand is swallowed by that dark mass \u2014 only one open hand is clearly visible, so the required pose of both arms slightly extended outward with open relaxed hands is not shown and the hidden arm reads as malformed/missing."
+        ],
+        "fix": "Regenerate with: \"sleek form-fitting dark navy suit covering her whole body (jacket and trousers both dark navy), both arms clearly extended outward with open relaxed hands and clean visible fingers, no cape, no cloak, no scarf, no flowing fabric or trailing shadow behind her, clean unobstructed silhouette\" while keeping the night street, glowing streetlights, low-angle wide shot, silver chest star, and hand-drawn inked style."
+      }
+    },
+    {
+      "file": "panel3_try3.png",
+      "kind": "panel",
+      "panel": 3,
+      "attempt": 3,
+      "text": "Hand-drawn inked comic panel, medium shot from across the table with waist-up framing only, head to waist, no legs or boots visible: the hero sits alone at a small kitchen table at dawn having breakfast, calm and casual, a cup of coffee and toast in front of her, morning light through the window; clean unbroken ink linework with no scribbles, stray curls, stray shapes or floating marks anywhere in the frame; clearly drawn, well-proportioned hands with distinct fingers, one hand resting naturally on the table; only one person in the scene, no duplicates; dark navy suit with a plain silver star on the chest, no cape, no mask; no text, signatures or watermarks",
+      "seconds": 28.2,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Framing violation: the panel shows the hero's full body \u2014 crossed legs, thighs and the chair seat are clearly visible \u2014 while the scene description requires waist-up framing only with no legs or boots visible.",
+          "Malformed hand: the hand resting on the table edge is a dark, glove-like blob with no distinct fingers, failing the requirement for clearly drawn, well-proportioned hands with distinct fingers."
+        ],
+        "fix": "Rewrite the prompt to enforce the crop and the hand: \"Hand-drawn inked comic panel, medium shot from across the table, tight waist-up framing \u2014 head to waist only, crop at the waist, no legs, thighs, boots or chair seat visible.\" Keep her seated at the kitchen table with coffee and toast, morning window light, one figure only, dark navy suit with plain silver star on chest, no cape or mask. Add: \"her visible hand rests flat and relaxed on the table edge, drawn clearly with well-proportioned fingers and distinct finger separations, not a glove-like blob; no text, logos or watermarks anywhere.\""
+      }
+    }
+  ],
+  "kept": [
+    "hero_try1.png"
+  ],
+  "endpoint_seconds": {
+    "sana": 250,
+    "qwen": 813
+  }
+}

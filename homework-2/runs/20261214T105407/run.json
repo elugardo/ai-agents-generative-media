@@ -1,0 +1,47 @@
+{
+  "idea": "A night-shift nurse finds out she can fly. On her way home she stops a runaway delivery robot in the street, then has breakfast as if nothing happened.",
+  "answer": "Unfortunately, this comic didn't make it past the hero stage. Here's the outcome:\n\n**Hero portrait: no PASS**\n- `hero_try1.png` \u2014 RETRY: the ID badge on the lanyard wasn't clearly visible, and the freckles were too dense for the \"light freckles\" description.\n- `hero_try2.png` \u2014 RETRY: freckles came back even heavier across the face, and the badge card showed faint printed lines and was partially cut off by the frame edge.\n- The third attempt wasn't generated \u2014 the drawing tool ran out of hero attempts (\"Stop\"), so no portrait ever passed review.\n\n**Panels: none drawn.** Since panels are drawn from a hero portrait that passed review, and no portrait passed, I stopped here without starting the qwen endpoint \u2014 no GPU time was wasted on panels that couldn't be made.\n\nBoth image endpoints are now stopped.\n\nIf you'd like, I can try again with a simpler hero description (for example, dropping the badge/lanyard detail or the freckle requirement, which the judge kept flagging) \u2014 that usually makes the portrait easier to pass, and then I can go on to the three panels: the flying discovery, the runaway delivery robot rescue, and the \"nothing happened\" breakfast.",
+  "limits": {
+    "panels": 3,
+    "hero_attempts": 2,
+    "panel_attempts": 3
+  },
+  "assets": [
+    {
+      "file": "hero_try1.png",
+      "kind": "hero",
+      "panel": 0,
+      "attempt": 1,
+      "text": "A woman in her mid-30s, lean build, shoulder-length dark brown hair loosely tied back, warm brown eyes with faint tiredness under them, no glasses, light freckles, wearing a teal nurse scrub top under an open denim jacket, a lanyard with an ID badge around her neck, friendly but exhausted night-shift expression",
+      "seconds": 8.6,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "The ID badge from the lanyard is not clearly visible: a lanyard strap is present around her neck, but no identifiable ID badge hangs on her chest (the small white object near the scrub neckline is ambiguous and cut off).",
+          "Minor: the freckles read as fairly dense/prominent across the nose and cheeks rather than 'light' freckles."
+        ],
+        "fix": "Regenerate keeping the same woman, pose and outfit, but make an ID badge clearly visible hanging from the lanyard on her chest (blank or blurred card, no readable text), and reduce freckle density so they stay light. Keep the stethoscope, teal scrubs, denim jacket and loosely tied dark brown hair as they are."
+      }
+    },
+    {
+      "file": "hero_try2.png",
+      "kind": "hero",
+      "panel": 0,
+      "attempt": 2,
+      "text": "A woman in her mid-30s, lean build, shoulder-length dark brown hair loosely tied back, warm brown eyes with faint tiredness under them, no glasses, only very sparse subtle freckles, wearing a teal nurse scrub top under an open denim jacket, a lanyard with a clearly visible blank ID badge card hanging on her chest, friendly but exhausted night-shift expression",
+      "seconds": 6.4,
+      "review": {
+        "verdict": "RETRY",
+        "problems": [
+          "Freckles are far too heavy: the face shows dense spotting across the nose, cheeks and forehead, while the description asks for only very sparse, subtle freckles",
+          "The ID badge card is not a clean blank card - it shows faint printed lines/marks, and it is partially cut off by the bottom edge of the frame instead of being clearly visible in full"
+        ],
+        "fix": "Regenerate the portrait emphasizing barely-there skin: only a handful of very faint freckles (or none), keeping the rest of the look (shoulder-length dark brown hair loosely tied back, brown eyes, teal scrub under open denim jacket, lanyard). Make the ID badge a plain blank white card with no printed lines, fully inside the frame below her chest."
+      }
+    }
+  ],
+  "kept": [],
+  "endpoint_seconds": {
+    "sana": 357
+  }
+}
