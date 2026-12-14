@@ -15,3 +15,6 @@ _test/
 
 # Homework 2 runs without a GPU (placeholder images)
 homework-2/runs/*-replay/
+
+# Course code writes its images here when run from the repo root
+/out/
