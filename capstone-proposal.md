@@ -44,8 +44,8 @@ Lesson 05 model: cost per asset = F/N + c. Regular H100 price $4.50/h ($0.00125/
   - c = $0.00125 x 76.7 = **$0.096 per clip**
   - F = $0.00125 x (157.7 + 1,046) = **$1.50 per run**
   - 10 clips + 20% retries, one run: $1.50 + 12 x $0.096 = **$2.65**
-- **Character sheet, cover and panels:** not measured yet. **TODO: measure load time and seconds per image on 10 records.**
-  - Placeholder until then, my assumption: 40 s per image and a load time like Wan's.
-  - c = $0.00125 x 40 = $0.05 per image; F = $1.50 per run
-  - 400 images + 20% retries, one run: $1.50 + 480 x $0.05 = **about $25.50**
-- **Total:** **about $28** at the regular H100 price, almost all of it the placeholder above. H100 spot in eu-north1 was $0.90/h on 2026-12-05, which would bring the total to roughly $6.
+- **Character sheet, cover and panels (measured in my own run, H100 preemptible, 2026-12-05, 20 images at 1024x1024):** 14.0 s per image at 20 steps with two reference images (9 to 10 s with one); about 510 s from create to first answer. 40 steps took 25.3 s per image with no visible gain, so the estimate uses 20.
+  - c = $0.00125 x 14.0 = **$0.0175 per image**
+  - F = $0.00125 x 510 = **$0.64 per run**
+  - 400 images + 20% retries, one run: $0.64 + 480 x $0.0175 = **$9.04**
+- **Total:** **about $12** at the regular H100 price. H100 spot in eu-north1 was $0.90/h on 2026-12-05, which would bring the total to roughly $2.50.
